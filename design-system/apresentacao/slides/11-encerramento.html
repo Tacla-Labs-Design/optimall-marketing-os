@@ -10,13 +10,13 @@
 .fc-frase{left:108px;top:639px;width:1050px;color:var(--branco);z-index:2}
 .fc-rotulo{left:1222px;top:528px;color:var(--branco);z-index:2}
 .fc-contatos{left:1180px;top:576px;width:740px;display:flex;flex-direction:column;gap:40px;z-index:2;list-style:none}
-.fc-linha{height:2px;border-radius:48px 0 0 48px;background:linear-gradient(to right,var(--branco-0),var(--branco))}
+.fc-linha{height:var(--linha);border-radius:48px 0 0 48px;background:linear-gradient(to right,var(--branco-0),var(--branco))}
 .fc-contato{display:flex;align-items:flex-start;gap:21px;padding-left:40px;
   font-size:32px;line-height:1.2;font-weight:var(--w-normal);color:var(--branco)}
 .fc-contato svg{width:40px;height:40px;flex:none;display:block}
 </style>
 <section class="slide slide--roxo fc-fundo">
-  <div class="pontos pontos--300" style="left:1216px;top:0"></div>
+  <svg class="pontos pontos--300" style="left:1216px;top:0" aria-hidden="true"><use href="#grade-pontos"/></svg>
   <img class="marca-dagua fc-marca" src="assets/simbolo-gigante-fecho.svg" alt="" aria-hidden="true">
 
   <svg class="logo fc-logo" style="width:599px" viewBox="0 0 523 88" role="img" aria-label="Optimall"><title>Optimall</title><use href="#logo-optimall-branco"/></svg>

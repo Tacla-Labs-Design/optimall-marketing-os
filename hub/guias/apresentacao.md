@@ -1,6 +1,6 @@
 # Optimall · apresentação 16:9
 
-Deck comercial, reunião com shopping, apresentação de módulo. B2B: fala com quem decide no
+Deck comercial, proposta com preço, reunião com shopping, apresentação de módulo. B2B: fala com quem decide no
 shopping. Sai em PDF (uma página por slide) a partir do HTML.
 
 Regras da marca: `https://marcas.taclalabs.workers.dev/optimall/BRAND.md`.
@@ -14,6 +14,11 @@ Padrão se faltar:
 - Duração: 5 minutos ≈ 8 slides; 20 minutos ≈ 20 slides (o máximo).
 - Ordem do deck comercial: **capa → números e clientes → problema → (plataforma e módulos) →
   segurança → encerramento**.
+- Ordem da proposta: **capa de proposta → agenda → o que ouvimos → números e clientes → duas frentes →
+  ficha de módulo (uma por módulo) → escopo → cronograma → investimento → próximos passos →
+  encerramento**. Para grupo, o slide de grupo entra depois do escopo; os três pacotes entram no lugar do
+  escopo quando o cliente ainda vai escolher.
+- Preço, prazo, condição, caso e dor do cliente: só os que vierem no briefing. Nunca invente.
 - Nome do shopping que não pode aparecer: capa padrão, sem nome.
 - Números: só os oficiais do `BRAND.md`. Depoimento: só real, com nome e cargo, confirmado.
 
@@ -35,13 +40,42 @@ por slide, Halyard pelo kit do Adobe Fonts. Slides:
 | citação (roxo) | depoimento real de cliente | `depoimento` até 200; `nome`; `cargo` |
 | encerramento (roxo) | último slide, sempre | fixo: tagline, *Fale com um consultor* e os contatos |
 
+Apoio e proposta. Aqui **todo texto é exemplo**, inclusive o que está fora dos colchetes: troque pelo
+do roteiro e confirme módulo e recurso com quem pediu. Mantenha o tamanho do exemplo (até uns 10% a
+mais); o comentário antes de cada slide traz os limites.
+
+| Slide | Quando usar | Limites |
+|---|---|---|
+| 14 agenda | o que a reunião vai cobrir | 5 itens |
+| 15 jornada | um processo com etapas | 6 etapas |
+| 16 antes e depois (claro 2) | hoje × com o Optimall | 4 itens de cada lado |
+| 17 quem usa | o ganho de cada área | 6 cards |
+| 18 tabela (claro 2) | cruzar módulo e canal, ou plano e recurso | 6 linhas, 4 colunas |
+| 19 número único (roxo) | um número oficial do `BRAND.md` | 1 número |
+| 20 caso | resultado real e autorizado de cliente | 1 resultado e 3 números |
+| 24 cronograma (roxo) | implantação por semana | 6 colunas, 4 barras |
+| 25 capa de proposta (roxo) | primeiro slide de uma proposta | logo do cliente no disco |
+| 26 o que ouvimos | cada dor ligada a um módulo | 4 pares |
+| 27 duas frentes (branco) | dois conjuntos que se cruzam | 4 e 8 itens |
+| 28 módulos em grade | uma família de módulos | 8 cards |
+| 29 ficha de módulo | um módulo em detalhe | 4 recursos |
+| 30 fluxo (claro 2) | um processo na vertical | 4 passos |
+| 31 indicadores (claro 2) | o que a gestão acompanha | 6 |
+| 32 escopo | incluído e opcional | 4 e 8 itens |
+| 33 grupo (roxo) | proposta para grupo de shoppings | 4 shoppings |
+| 34 pacotes (claro 2) | três opções com preço | 4 itens cada |
+| 35 investimento | total, condições e composição | 4 linhas e o total |
+| 36 próximos passos (roxo) | fecha a proposta, antes do encerramento | 4 passos |
+
 Copie a `<section class="slide">` de cada slide, com o `<style>` que vem antes dela, na ordem
 do roteiro, e troque só os `data-slot`. Apague os slides que não usar. Não crie slide novo nem
 mude cor, fonte, tamanho ou posição. `numero` é o número do slide no rodapé, em sequência
-(capa e encerramento não têm).
+(capas e encerramento não têm).
 
 - **Uma ideia por slide**, até ~60 palavras. Estourou: vira dois slides. Nunca fonte menor que
   24 px, nunca margem menor que 64 px.
+- Linhas: a do título é mais grossa, as de lista e tabela são finas e em degradê. Já vêm nos modelos.
+- O check verde é só da tabela.
 - Alterne o fundo: roxo marca a virada; claro, claro-2 e branco dão respiro.
 - Logo: branco sobre o roxo, colorido sobre claro — já estão nos slides. Nunca recolorir.
 - Texto sobre o roxo é sempre branco. Texto roxo sobre claro é `#9025F4`.

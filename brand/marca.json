@@ -46,7 +46,9 @@
     "borda-device": "#E5E5E5",
     "lilas-borda": "#E6CCFF",
     "lilas-200": "#E9D5FF",
-    "lavanda-luz": "#FCFAFF"
+    "lavanda-luz": "#FCFAFF",
+    "sucesso": "#1CA85E",
+    "sucesso-claro": "#D7F9E3"
   },
   "fonte": {
     "familia": "Halyard Text",

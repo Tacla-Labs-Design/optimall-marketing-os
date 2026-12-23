@@ -4,7 +4,7 @@ O sistema visual dos decks e apresentações do Optimall. Canvas fixo **16:9, 19
 
 ```
 tokens.md        Cor, degradês, vidro, Halyard, grafismos, logo
-slides/          Os 14 tipos de slide, dos modelos do Figma
+slides/          Os 37 tipos de slide: 14 do deck comercial, 23 de apoio e proposta
 guidelines/
   ├── canvas-16-9.md    O canvas fixo, a escala de tela, o export em PDF
   ├── layout-ritmo.md   Hierarquia dentro do slide e ritmo do deck
@@ -59,6 +59,44 @@ mantendo o formato. Os únicos `{{PLACEHOLDER}}` são os de depoimento — depoi
 | `12-titulo-texto.html` | *Derivado.* Uma ideia só; `titulo-texto--roxo` vira divisor de seção | Claro 2 / roxo |
 | `13-citacao.html` | *Derivado.* Depoimento real de cliente | Roxo |
 
+### Apoio e proposta comercial
+
+Criados em 2026-12-23 com as peças do próprio sistema, sem frame no Figma. **O texto deles é
+exemplo**, não é texto aprovado: troque pelo do roteiro e confirme módulo, prazo e recurso com quem
+cuida do produto. O que está entre `[colchetes]` é para preencher, e o `conferir.py` acusa o que
+sobrar.
+
+| Arquivo | O que é | Fundo |
+|---|---|---|
+| `14-agenda.html` | O que a reunião vai cobrir, em até 5 itens | Claro |
+| `15-jornada.html` | Um processo em 6 etapas, com linha tracejada | Claro |
+| `16-antes-depois.html` | Comparativo: hoje e com o Optimall | Claro 2 |
+| `17-quem-usa.html` | O que cada área do shopping ganha, em 6 cards | Claro |
+| `18-tabela.html` | Tabela de cruzamento, com check verde | Claro 2 |
+| `19-numero-unico.html` | Um número oficial, enorme | Roxo |
+| `20-caso.html` | Caso real de cliente, com resultado e 3 números | Claro |
+| `21-foto-disco.html` | Foto no disco + título e texto (foto local) | Claro 2 |
+| `22-foto-cheia.html` | Foto inteira com card branco (foto local) | Foto |
+| `23-tela-anotada.html` | O painel num notebook, com 4 anotações (tela local) | Branco |
+| `24-cronograma.html` | Implantação em barras por semana | Roxo |
+| `25-capa-proposta.html` | Capa de proposta, com logo do cliente e validade | Roxo |
+| `26-o-que-ouvimos.html` | Cada dor do cliente ligada a um módulo | Claro |
+| `27-duas-frentes.html` | Dois conjuntos que se cruzam, como no símbolo | Branco |
+| `28-grade-modulos.html` | Grade de 8 módulos | Claro |
+| `29-ficha-modulo.html` | Ficha de um módulo, qualquer um | Claro |
+| `30-fluxo-modulo.html` | Um fluxo em 4 passos, na vertical | Claro 2 |
+| `31-indicadores.html` | Seis indicadores numa grade | Claro 2 |
+| `32-escopo.html` | O que está incluído e o que é opcional | Claro |
+| `33-grupo.html` | Um grupo e até 4 shoppings, por onda | Roxo |
+| `34-pacotes.html` | Três pacotes, com um recomendado | Claro 2 |
+| `35-investimento.html` | Total mensal, condições e composição | Claro |
+| `36-proximos-passos.html` | Quatro passos e o contato do consultor | Roxo |
+
+**Ordem de uma proposta:** `25-capa-proposta` → `14-agenda` → `26-o-que-ouvimos` → `01-numeros-clientes` →
+`27-duas-frentes` → `29-ficha-modulo` (um por módulo) → `32-escopo` → `24-cronograma` → `35-investimento` →
+`36-proximos-passos` → `11-encerramento`. Para grupo, `33-grupo` entra depois do escopo; `34-pacotes`
+entra no lugar do escopo quando o cliente ainda vai escolher.
+
 ## Como escolher
 
 Pelo **formato da informação**, não pela vontade de variar:
@@ -79,12 +117,21 @@ Pelo **formato da informação**, não pela vontade de variar:
 | Uma frase que precisa pousar / mudança de assunto | `12-titulo-texto` (roxo = divisor) |
 | Uma prova em pessoa | `13-citacao` |
 | O pedido e o contato | `11-encerramento` |
+| O que a reunião vai cobrir | `14-agenda` |
+| Um processo com etapas | `15-jornada` (6, horizontal) · `30-fluxo-modulo` (4, vertical) |
+| Duas situações lado a lado | `16-antes-depois` |
+| O ganho de cada área | `17-quem-usa` |
+| Um cruzamento de linhas e colunas | `18-tabela` |
+| Um número que precisa ficar na cabeça | `19-numero-unico` |
+| Um resultado de cliente | `20-caso` |
+| O produto no lugar em que é usado | `21-foto-disco` · `22-foto-cheia` · `23-tela-anotada` |
+| Prazo | `24-cronograma` |
+| Uma proposta com preço | `25` a `36`, na ordem acima |
 
 Os slides de módulo (`04`–`07`) servem para **qualquer** módulo: troca-se a tag, o título, o
 texto, os itens e a imagem de produto. Dois seguidos do mesmo tipo são aceitáveis; cinco não.
 
-**Não existe (ainda):** agenda, timeline, tabela e comparativo. Se o conteúdo pedir, é
-proposta — ver `/apresentacao-optimall` §5.
+Se o conteúdo pedir um formato que não está aqui, é proposta — ver `/apresentacao-optimall` §5.
 
 ## Imagens
 
@@ -93,8 +140,8 @@ Os modelos referenciam `assets/<arquivo>`. Na montagem, copiar de `brand/assets/
 achatado, só o nome do arquivo. O deck precisa abrir sozinho se alguém mandar a pasta.
 
 `produto/` (telas do painel e do app) e `fotos/` (fotos de banco) **não vêm com o padrão**:
-ficam numa pasta local, entregue por quem cuida do repositório. Os slides `03` a `09` usam
-telas.
+ficam numa pasta local, entregue por quem cuida do repositório. Os slides `03` a `09` e `23`
+usam telas; `21` e `22` usam fotos.
 
 ## Logo e ícones
 

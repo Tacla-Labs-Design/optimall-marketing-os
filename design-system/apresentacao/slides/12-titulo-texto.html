@@ -13,11 +13,11 @@
 .tt-texto{width:1100px;display:flex;flex-direction:column;gap:24px}
 .titulo-texto--roxo .tt-arco{display:none}
 .titulo-texto--roxo .tt-marca{display:block}
-.titulo-texto--roxo .pontos{--pontos-cor:var(--lilas-400)}
+.titulo-texto--roxo .pontos{stroke:url(#pontos-400)}
 .titulo-texto--roxo .tag{background:var(--lilas-400);color:var(--branco)}
 </style>
 <section class="slide slide--claro-2 titulo-texto">
-  <div class="pontos pontos--200 pontos--baixo" style="left:-725px;top:-120px"></div>
+  <svg class="pontos pontos--200 pontos--baixo" style="left:-725px;top:-120px" aria-hidden="true"><use href="#grade-pontos"/></svg>
   <div class="tt-arco" style="left:1143px;top:212px;width:777px;height:866px"></div>
   <div class="tt-arco" style="left:1103px;top:252px;width:777px;height:826px"></div>
   <div class="tt-arco" style="left:1063px;top:292px;width:777px;height:796px"></div>

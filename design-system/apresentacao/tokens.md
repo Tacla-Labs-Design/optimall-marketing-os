@@ -48,6 +48,16 @@ subtítulo e legenda). Nunca preto, nunca cinza, nunca lilás.
 | `--borda-card` | `#E2E8F0` | Borda fina de card |
 | `--borda-device` | `#E5E5E5` | Moldura de tela (`.device`) |
 
+### Confirmação
+
+| Token | Hex | Uso |
+|---|---|---|
+| `--sucesso` | `#1CA85E` | O traço do check de "tem" na tabela (`18-tabela`) |
+| `--sucesso-claro` | `#D7F9E3` | O círculo atrás desse check |
+
+É o verde das telas do produto. **Só no ícone de confirmação**: nunca em fundo, título, botão, texto
+ou gráfico. Fora da tabela, o check continua roxo.
+
 Transparências são sempre do branco ou do roxo da marca, e já são tokens: `--branco-90` …
 `--branco-0`, `--roxo-10`, `--roxo-07`, `--roxo-0`, `--sombra`.
 
@@ -63,7 +73,9 @@ Transparências são sempre do branco ou do roxo da marca, e já são tokens: `-
 ## Grafismos
 
 - **Pattern de pontos** — `.pontos` (1600×1200): pontos de 2,5px a cada 19,17px, que somem num
-  degradê radial. `--baixo` inverte o sentido do sumiço. Cor: `--sobre-roxo` (`#C084FC`, sobre o
+  degradê radial. É SVG, com a grade e os degradês uma vez só no `base.html`:
+  `<svg class="pontos pontos--200" aria-hidden="true"><use href="#grade-pontos"/></svg>`. Não use
+  máscara CSS no deck: o leitor de PDF do Mac e do iPhone desenha errado. `--baixo` inverte o sentido do sumiço. Cor: `--sobre-roxo` (`#C084FC`, sobre o
   roxo), `--200` ou `--300` (sobre claro). A posição de cada um é do slide: em geral um sangrando
   no canto superior esquerdo e outro no inferior direito.
 - **Anéis** — `.aneis`: círculos concêntricos de roxo 7% → transparente. Tamanho e centro do slide.
@@ -72,8 +84,28 @@ Transparências são sempre do branco ou do roxo da marca, e já são tokens: `-
 - **Disco do símbolo** — `.disco`: círculo com degradê roxo e o símbolo do logo branco no
   centro. Une os quatro cards do slide de plataforma e o zigue-zague do CRM.
 - **Vidro** — `.vidro` e os retângulos concêntricos translúcidos, só sobre o roxo.
-- **Régua** — `.regua` (400×4, roxo → transparente); `.regua--centro` em slide centralizado;
+- **Régua** — `.regua` (400×3, roxo → transparente); `.regua--centro` em slide centralizado;
   branca sobre o roxo.
+
+## Linhas
+
+Duas espessuras no deck inteiro, sempre por token:
+
+| Token | Valor | Onde |
+|---|---|---|
+| `--linha-titulo` | 3px | A régua sob o título |
+| `--linha` | 1px | Lista, tabela, grade, contorno de card, conector |
+
+Linha que **divide** é degradê com opacidade, nunca sólida, e entra como fundo do item:
+`background:var(--div) left top/100% var(--linha) no-repeat`.
+
+| Token | Desenho | Onde |
+|---|---|---|
+| `--div` | Forte à esquerda, some à direita | Lista e ficha sobre claro |
+| `--div-centro`, `--div-centro-v` | Some nas duas pontas | Tabela, grade e linha vertical sobre claro |
+| `--div-branca`, `--div-branca-v` | Branca, some no fim | O mesmo, sobre o roxo |
+
+Contorno de card e linha que **liga** duas coisas ficam sólidos.
 
 ## Tipografia
 
@@ -84,23 +116,26 @@ Inter ou DM Sans em algum texto de apoio, o deck usa Halyard com o mesmo tamanho
 
 | Classe | Tamanho / entrelinha | Peso | Uso |
 |---|---|---|---|
-| `.t-capa` | 96 / 1.2, −0,02em | normal | Frase da capa |
-| `.t-fecho` | 88 / 1.2, −0,02em | normal | Frase do fecho |
-| `.t-titulo` | 72 / 1.1, −0,01em | semi | Título do slide. Degradê cinza sobre claro, branco sobre roxo |
-| `.t-titulo-md` | 64 / 1.1 | semi | Título longo (slide de problema) |
+| `.t-capa` | 96 / 1.2, −0,03em | normal | Frase da capa |
+| `.t-fecho` | 88 / 1.2, −0,03em | normal | Frase do fecho |
+| `.t-titulo` | 72 / 1.1, −0,03em | semi | Título do slide. Degradê cinza sobre claro, branco sobre roxo |
+| `.t-titulo-md` | 64 / 1.1, −0,03em | semi | Título longo (slide de problema) |
 | `.t-destaque` | — | — | Palavra do título em `--roxo-700` |
 | `.t-sub` | 32 / 1.4 | livro | Subtítulo sobre roxo (`--branco-90`) |
 | `.t-lead` | 28 / 1.4 | médio | Primeira frase do corpo |
 | `.t-corpo` | 28 / 1.4 | livro | Corpo |
 | `.t-corpo-sm` | 24 / 1.5 | livro | Corpo longo |
 | `.t-item` | 24 / 1.3 | livro | Item de lista com chip |
-| `.t-card` | 32 / 1.2 | médio | Título de card |
-| `.t-card-sm` | 28 / 1.3 | semi | Título de card pequeno |
+| `.t-card` | 32 / 1.2, −0,02em | médio | Título de card |
+| `.t-card-sm` | 28 / 1.3, −0,02em | semi | Título de card pequeno |
 | `.t-card-corpo` | 28 / 1.4 | livro | Corpo de card |
 | `.t-card-corpo-sm` | 24 / 1.5 | livro | Corpo de card pequeno |
 | `.t-num` / `.t-num-pre` / `.t-num-label` | 80 / 48 / 32 | normal / médio / normal | Número, "+ de", legenda do número |
 | `.tag` | 16 / 1.1, +0,05em, caixa alta | semi | Eyebrow: "MÓDULO", "WHITE LABEL" |
 | `.t-rotulo` | 18 / 1.4, +0,05em, caixa alta | semi | Rótulo sobre roxo ("FALE COM NOSSO TIME COMERCIAL") |
+
+No deck, o título é mais fechado que o −0,02em geral da marca: `--track-titulo` (−0,03em) no título do
+slide e `--track-titulo-sm` (−0,02em) no título de card.
 
 **Mínimo de 24px** para qualquer texto que a plateia precise ler.
 

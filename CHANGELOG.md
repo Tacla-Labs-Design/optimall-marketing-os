@@ -10,6 +10,32 @@ entra sozinho na próxima peça.
 
 ---
 
+## 2026-12-23 — Deck: 23 slides novos, de agenda a proposta com preço
+
+A biblioteca vai de 14 para 37 slides e passa a montar proposta comercial, para um shopping ou para um
+grupo. As linhas e os títulos do deck inteiro ganham um acabamento só.
+
+### Novo
+
+- **Apoio** (`14` a `24`): agenda, jornada, antes e depois, quem usa, tabela, número único, caso, foto no
+  disco, foto cheia, tela anotada e cronograma.
+- **Proposta** (`25` a `36`): capa, o que ouvimos, duas frentes, grade de módulos, ficha de módulo, fluxo,
+  indicadores, escopo, grupo, pacotes, investimento e próximos passos. A ordem está no README do design
+  system.
+- O texto desses slides é exemplo. O modelo do hub traz os 20 que não usam foto nem tela do produto; `21`,
+  `22` e `23` pedem a pasta local (`fotos/deck-quiosque.jpg`, `fotos/deck-macbook-mesa.jpg`,
+  `produto/deck-macbook-frente.png`).
+- **Verde de confirmação** (`--sucesso`, `--sucesso-claro`): só no check da tabela.
+- `scripts/conferir.py` acusa campo entre `[colchetes]` que ficou por preencher no deck e no post.
+
+### Mudado
+
+- **Linhas:** duas espessuras no deck inteiro, 3px sob o título (`--linha-titulo`) e 1px no resto
+  (`--linha`). Divisória é degradê com opacidade (`--div`, `--div-centro`, `--div-branca`).
+- **Títulos:** letras mais próximas, −0,03em no título do slide e −0,02em no de card.
+
+---
+
 ## 2026-12-23 — Deck: o PDF abre certo no Mac e no iPhone
 
 No leitor de PDF do Mac, os títulos com degradê saíam cobertos por um bloco escuro, as sombras
@@ -22,10 +48,17 @@ modelo atual. Confira primeiro os que já foram enviados a alguém.
 ### Mudado
 
 - `templates/apresentacao/base.html` e `hub/modelos/apresentacao-16x9.html`: regras só do PDF
-  (`@media print`). Título sobre claro em cor sólida (`--titulo-1`), sombra e pontos por `filter`,
+  (`@media print`). Título sobre claro em cor sólida (`--titulo-1`), sombra por `filter`,
   slide como bloco inteiro. Na tela nada muda.
 - `design-system/apresentacao/slides/07-app-integracoes.html`: a mesma troca de sombra nos logos das
   integrações e no ícone da legenda.
+- Pontos do fundo (`.pontos`) e borda de "Clientes que confiam no Optimall": viraram SVG com o
+  degradê na própria cor, sem máscara. No PDF, os pontos somem aos poucos, como na tela, em vez de
+  formar um retângulo. O uso nos slides mudou de `<div class="pontos">` para
+  `<svg class="pontos"><use href="#grade-pontos"/></svg>`: slide antigo colado na base nova precisa
+  dessa troca.
+- Slide de depoimento (`13-citacao.html`): sai o símbolo gigante do fundo. Ficam o roxo, os pontos e o
+  logo no canto da caixa.
 
 ---
 

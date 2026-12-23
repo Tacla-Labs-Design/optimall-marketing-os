@@ -1,23 +1,21 @@
 <!-- 13-citacao — derivado da caixa de vidro do Post-04 (arquivo de posts), adaptada a 1920×1080
-     sobre o fundo roxo da capa (pontos + símbolo gigante). Não há frame próprio no deck.
+     sobre o fundo roxo da capa (só os pontos, sem o símbolo gigante). Não há frame próprio no deck.
      Depoimento de cliente: aspas, frase de até ~30 palavras (4 linhas), nome e cargo + empreendimento.
      Só entra depoimento REAL e autorizado, com nome e cargo (brand/mensagens.md):
      troque {{DEPOIMENTO}}, {{NOME}} e {{CARGO_E_EMPREENDIMENTO}}; sem depoimento real, não use o slide. -->
 <style>
-.ct-marca{left:760px;top:40px;width:1669px;height:auto}
 .ct-caixa{left:80px;top:80px;width:1760px;height:920px;border-radius:var(--r-painel);overflow:hidden;
   -webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);z-index:2}
 .ct-caixa > *{position:absolute}
 .ct-aspas{left:120px;top:112px;width:122px;height:auto;color:var(--branco)}
-.ct-frase{left:120px;top:248px;width:1400px;font-size:72px;line-height:1.1;font-weight:var(--w-semi);letter-spacing:-0.02em;color:var(--branco)}
+.ct-frase{left:120px;top:248px;width:1400px;font-size:72px;line-height:1.1;font-weight:var(--w-semi);letter-spacing:var(--track-titulo);color:var(--branco)}
 .ct-autor{left:120px;bottom:104px;display:flex;flex-direction:column;gap:4px;color:var(--branco)}
 .ct-nome{font-size:28px;line-height:1.2;font-weight:var(--w-semi);letter-spacing:.05em;text-transform:uppercase}
 .ct-cargo{font-size:28px;line-height:1.2;font-weight:var(--w-livro);color:var(--branco-90)}
 .ct-logo{right:120px;bottom:112px}
 </style>
 <section class="slide slide--roxo">
-  <div class="pontos pontos--sobre-roxo" style="left:-800px;top:0"></div>
-  <img class="marca-dagua ct-marca" src="assets/simbolo-gigante.svg" alt="" aria-hidden="true">
+  <svg class="pontos pontos--sobre-roxo" style="left:-800px;top:0" aria-hidden="true"><use href="#grade-pontos"/></svg>
 
   <figure class="vidro ct-caixa">
     <!-- aspas: grafismo do Post-04 -->

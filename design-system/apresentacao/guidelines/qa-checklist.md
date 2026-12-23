@@ -13,6 +13,8 @@
 - [ ] Nenhuma cor escrita direto no slide — tudo por `var(--token)` de `../tokens.md`
 - [ ] Texto sobre o roxo é branco (ou `--branco-90`/`--branco-80`), nunca preto, cinza ou lilás
 - [ ] Roxo como texto sobre fundo claro é `--roxo-texto`, nunca `--roxo`
+- [ ] Verde só no check de tabela
+- [ ] Linha do título em `--linha-titulo`, todas as outras em `--linha`; divisória em degradê
 
 ## Tipografia
 
@@ -32,7 +34,8 @@
 
 ## Conteúdo
 
-- [ ] Nenhum `{{PLACEHOLDER}}` sobrou
+- [ ] Nenhum `{{PLACEHOLDER}}` nem `[campo]` sobrou
+- [ ] Nos slides `14` a `36`, todo texto de exemplo foi trocado ou confirmado; preço e prazo vieram do comercial
 - [ ] Todo número está em `brand/mensagens.md`, com a legenda certa
 - [ ] O CTA é *Fale com um consultor*, apontando para `links.cta` de `brand/marca.json`
 - [ ] Sempre "o Optimall", nunca "a Optimall"

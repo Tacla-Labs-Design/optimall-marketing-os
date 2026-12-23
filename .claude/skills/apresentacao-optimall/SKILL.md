@@ -17,7 +17,7 @@ integralmente:
 | Brand | `brand/README.md`, `links-oficiais.md`, `marca.json` | Identidade, contraste, logo, CTA e contatos fixos |
 | Brand | `brand/mensagens.md` | O que dizer: números oficiais, módulos, voz, frases aprovadas |
 | Brand | `brand/photography/STYLE-LOCK-OPTIMALL.md` | Direção fotográfica — só quando a peça pedir **foto nova** |
-| Design System | `design-system/apresentacao/` | Tokens, os 14 tipos de slide, canvas, ritmo, QA |
+| Design System | `design-system/apresentacao/` | Tokens, os 37 tipos de slide, canvas, ritmo, QA |
 | Template | `templates/apresentacao/base.html` | O shell |
 
 Em caso de conflito, a camada mais alta prevalece. Ver `docs/governanca.md`.
@@ -96,13 +96,15 @@ Respeite os limites de `design-system/apresentacao/guidelines/layout-ritmo.md` �
    comercial: num deck comercial padrão, boa parte fica como está. Num deck sob medida, trocar
    o texto pelo do roteiro, mantendo o formato. Depoimento (`{{DEPOIMENTO}}`, `{{NOME}}`,
    `{{CARGO_E_EMPREENDIMENTO}}`) só entra real e autorizado.
+   Nos slides `14` a `36` o texto é **exemplo**: troque todo ele pelo do roteiro. Proposta comercial
+   segue a ordem do README do design system; preço, prazo e condição só do briefing, nunca inventados.
    Nunca gravar em `examples/` — aquilo é acervo curado.
 3. Criar `saida/<slug>/assets/` e colocar ali **todas** as imagens, **achatadas**, com o nome
    que o slide usa: as do briefing e as fixas de `brand/assets/` (`produto/`, `clientes/`,
    `parceiros/`, `grafismos/`, `fotos/`). O deck precisa abrir sozinho se alguém mandar a pasta.
 
    As telas do produto (`produto/`) e as fotos (`fotos/`) **não vêm com o padrão**: ficam numa
-   pasta local. Antes de usar slide que tenha tela ou foto (`03` a `09`):
+   pasta local. Antes de usar slide que tenha tela ou foto (`03` a `09`, `21` a `23`):
 
    ```bash
    ls brand/assets/produto brand/assets/fotos
@@ -150,11 +152,10 @@ canônica e a que vira PDF. Rodar as duas para o mesmo deck é normal.
 
 ## 5. Quando falta algo no sistema
 
-Se o conteúdo pede um tipo de slide, uma cor ou um layout que não existe (agenda, timeline,
-tabela, comparativo):
+Se o conteúdo pede um tipo de slide, uma cor ou um layout que não existe na biblioteca:
 
 1. **Não invente.** Não crie uma cor nova, não improvise um slide com CSS solto.
-2. Verifique se um dos 14 tipos resolve com outro conteúdo.
+2. Verifique se um dos 37 tipos resolve com outro conteúdo.
 3. Se realmente não resolve, monte o resto do deck e **relate a ausência no fim**, marcada
    explicitamente como **proposta**: o que falta, em qual slide seria usado, o que sugere.
 4. Proposta não vira padrão sozinha. Quem decide é o maintainer (`docs/governanca.md`).

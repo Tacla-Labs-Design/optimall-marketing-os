@@ -14,7 +14,7 @@ tag              o assunto, 16px caixa alta       (opcional: "MÓDULO", "WHITE L
     ↓
 título           a ideia, 72px                    (obrigatório, exceto capa e fecho)
     ↓
-régua            400 × 4px, roxo → transparente   (a pausa antes do conteúdo)
+régua            400 × 3px, roxo → transparente   (a pausa antes do conteúdo)
     ↓
 conteúdo         cards, números, lista, tela do produto
     ↓
@@ -41,8 +41,8 @@ A régua não é enfeite: ela é o intervalo que separa o título do conteúdo s
 |---|---|---|
 | Slides no deck | 20 | Acima disso ninguém termina a apresentação |
 | Palavras num slide | ~60 | Slide não é documento |
-| Cards numa grade | 4 | O quinto card encolhe o texto abaixo do piso de 24px |
-| Números num slide | 4 | Mais que isso e nenhum é lembrado |
+| Cards numa grade | 4 (6 no `17`, 8 no `28`) | O quinto card encolhe o texto abaixo do piso de 24px |
+| Números num slide | 4 (menos no `35`, que é preço) | Mais que isso e nenhum é lembrado |
 | Itens numa lista | 12 | É o que cabe em duas colunas sem apertar |
 | Linhas numa tabela | 6 | Tabela maior não se lê projetada |
 
@@ -61,4 +61,5 @@ respirar, não para informar.
 
 Os slides vêm da *Apresentação Comercial 2026*, no Figma, aprovada pelo time do Optimall. O
 padrão **descreve o que já existia**; não inventou direção nova. Os dois derivados (`12` e
-`13`) usam só peças que já estão nos outros slides.
+`13`) usam só peças que já estão nos outros slides. Os de apoio e proposta (`14` a `36`) vieram depois,
+em 2026-12-23, com as mesmas cores, fonte, cantos e grafismos.

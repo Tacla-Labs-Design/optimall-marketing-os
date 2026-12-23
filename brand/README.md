@@ -56,7 +56,8 @@ orientado a número, um CTA por bloco: *Fale com um consultor*. Tudo em
 **O roxo pode ser texto** sobre fundo claro — mas na versão `#9025F4`, que passa 4,5:1 sobre
 branco e sobre as lavandas. O `#9934FF` fica para fundo, ícone e grafismo.
 
-O Optimall **não tem cor secundária**: régua, chip e bullet usam o próprio roxo. Os degradês,
+O Optimall **não tem cor secundária**: régua, chip e bullet usam o próprio roxo. A única exceção é o
+verde de confirmação (`#1CA85E` sobre `#D7F9E3`), só no check de tabela do deck. Os degradês,
 o vidro e os lilases do deck e do post estão nos `tokens.md` de cada material
 (`design-system/apresentacao/tokens.md`, `design-system/post/tokens.md`) e em `paleta_extra`
 do `marca.json`. Os do e-mail, em `design-system/newsletter/tokens.md`. Nenhuma cor fora
@@ -82,7 +83,8 @@ proibido é **recolorir por filtro ou por efeito** (abaixo).
 ## Tipografia
 
 **Halyard Text** (Adobe Fonts, licença do time). Pesos em uso: **400** (corpo) e **500**
-(títulos, números, botões). Títulos com espaçamento negativo (−0,02em).
+(títulos, números, botões). Títulos com espaçamento negativo (−0,02em; no deck,
+−0,03em).
 
 - Vem da web, pelo **kit do Adobe Fonts** do Optimall
   (`<link rel="stylesheet" href="https://use.typekit.net/kor2grf.css">`), com o nome de família

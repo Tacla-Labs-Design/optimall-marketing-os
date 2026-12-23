@@ -1,0 +1,22 @@
+<!-- 31-indicadores — Seis indicadores numa grade, com nome grande e uma linha de explicação.
+     Limites: nome até 13 caracteres, apoio em 1 linha. -->
+<style>
+.in-cab{left:64px;top:80px;width:1792px;display:flex;flex-direction:column;align-items:flex-start;gap:28px;z-index:1}
+.in-g{left:64px;top:312px;width:1792px;height:620px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;z-index:1;background:var(--div-centro-v) 33.33% 0/var(--linha) 100% no-repeat,var(--div-centro-v) 66.66% 0/var(--linha) 100% no-repeat,var(--div-centro) 0 50%/100% var(--linha) no-repeat,var(--branco);border:var(--linha) solid var(--lilas-200);border-radius:var(--r-painel);overflow:hidden}
+.in-g>div{padding:44px 48px;display:flex;flex-direction:column;justify-content:space-between}
+.in-g b{font-size:76px;line-height:1.05;font-weight:var(--w-medio);letter-spacing:var(--track-titulo);color:var(--roxo-texto);white-space:nowrap}
+.in-n{left:64px;top:960px;width:1600px;font-size:24px;line-height:1.4;color:var(--apoio);z-index:1}
+</style>
+<section class="slide slide--claro-2">
+  <div class="in-cab"><h2 class="t-titulo">O que a gestão passa a enxergar</h2><div class="regua"></div></div>
+  <div class="in-g">
+    <div><b>Participação</b><p class="t-card-corpo">Clientes em cada campanha</p></div>
+    <div><b>Notas fiscais</b><p class="t-card-corpo">Compras registradas e validadas</p></div>
+    <div><b>Ticket médio</b><p class="t-card-corpo">Valor médio de cada venda</p></div>
+    <div><b>Recorrência</b><p class="t-card-corpo">Frequência de retorno do cliente</p></div>
+    <div><b>Resgates</b><p class="t-card-corpo">Benefícios usados no clube</p></div>
+    <div><b>Retenção</b><p class="t-card-corpo">Clientes que continuam ativos</p></div>
+  </div>
+  <p class="in-n">A disponibilidade depende dos dados registrados e das integrações com os sistemas do shopping.</p>
+  <span class="num-slide">31</span>
+</section>

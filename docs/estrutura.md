@@ -35,7 +35,7 @@ design-system/newsletter/                DESIGN SYSTEM do material "newsletter"
 design-system/apresentacao/              DESIGN SYSTEM do material "apresentação"
 ├── README.md                            Catálogo + como escolher o tipo
 ├── tokens.md                            Cor, degradês, vidro, Halyard, grafismos, logo
-├── slides/                              Os 14 tipos de slide, dos modelos do Figma
+├── slides/                              Os 37 tipos de slide: deck comercial, apoio e proposta
 └── guidelines/
     ├── canvas-16-9.md                   Canvas fixo 1920×1080, preview e export em PDF
     ├── layout-ritmo.md                  Hierarquia no slide, ritmo do deck, limites

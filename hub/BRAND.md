@@ -49,8 +49,10 @@ nem aplique sombra ou efeito. Não escreva "optimall" em texto no lugar do logo.
 
 - Nenhum texto abaixo de 4,5:1. O `#9934FF` fica para fundo, ícone e grafismo; texto roxo é
   `#9025F4`.
-- Sem cor secundária: régua, chip e bullet usam o próprio roxo. Nenhuma cor fora desta tabela e
-  das receitas de degradê e vidro que já vêm nos modelos.
+- Verde de confirmação (`#1CA85E` sobre `#D7F9E3`): só no check de tabela do deck. Nunca em fundo,
+  título, texto ou botão.
+- Sem cor secundária: régua, chip e bullet usam o próprio roxo. Nenhuma cor fora desta tabela, do verde
+  acima e das receitas de degradê e vidro que já vêm nos modelos.
 - Grafismos: degradê radial roxo, pattern de pontos lilás, símbolo gigante em transparência,
   cards brancos e painéis de vidro sobre lavanda, pílulas de número, chips de ícone roxos. No
   e-mail, o gradient mesh: claro no topo (texto escuro, tons fortes longe do texto) e roxo na
@@ -63,7 +65,7 @@ nem aplique sombra ou efeito. Não escreva "optimall" em texto no lugar do logo.
 - **Halyard Text**, pelo kit web do Adobe Fonts do Optimall:
   `<link rel="stylesheet" href="https://use.typekit.net/kor2grf.css">`
   Família `halyard-text-variable` (variável, pesos 100 a 800). Pesos em uso: 400 no corpo,
-  500 em títulos, números e botões; títulos com −0,02em de espaçamento.
+  500 em títulos, números e botões; títulos com −0,02em de espaçamento (no deck, −0,03em).
 - Pilha: `'halyard-text-variable','Halyard Text','Helvetica Neue',Arial,sans-serif`.
 - Sem internet a fonte não carrega: não exporte PDF ou PNG com outra letra.
 - **E-mail usa Inter** (`'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif`):

@@ -1,0 +1,19 @@
+<!-- 25-capa-proposta — Capa de proposta comercial: nome e logo do cliente, consultor, data e validade.
+     Logo do cliente dentro do disco branco, até 420px de largura. -->
+<style>
+.cp-aro{border-radius:50%;background:linear-gradient(to bottom,var(--branco-15),var(--branco-0));z-index:0}
+.cp-cli{left:1140px;top:200px;width:620px;height:620px;border-radius:50%;background:var(--branco);display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--apoio);z-index:1}
+.cp-txt{left:112px;top:316px;width:1000px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:32px;color:var(--branco)}
+.cp-pe{left:112px;bottom:104px;width:1000px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;z-index:1}
+.cp-pe div{background:var(--div-branca) left top/100% var(--linha) no-repeat;padding-top:20px}
+.cp-pe small{display:block;font-size:24px;color:var(--branco-90);margin-bottom:4px}.cp-pe p{font-size:28px;font-weight:var(--w-semi);color:var(--branco)}
+</style>
+<section class="slide slide--roxo">
+  <svg class="pontos pontos--sobre-roxo" style="left:-800px;top:0" aria-hidden="true"><use href="#grade-pontos"/></svg>
+  <div class="cp-aro" style="left:980px;top:40px;width:940px;height:940px" aria-hidden="true"></div>
+  <div class="cp-aro" style="left:1060px;top:120px;width:780px;height:780px" aria-hidden="true"></div>
+  <svg class="logo" style="left:112px;top:112px;width:332px" viewBox="0 0 523 88" role="img" aria-label="Optimall"><title>Optimall</title><use href="#logo-optimall-branco"/></svg>
+  <div class="cp-txt"><p class="t-sub">Proposta comercial</p><h1 class="t-capa">Para o [Nome do<br>shopping ou grupo]</h1></div>
+  <div class="cp-cli">[logo do cliente]</div>
+  <div class="cp-pe"><div><small>Preparada por</small><p>[Consultor]</p></div><div><small>Data</small><p>[00/00/0000]</p></div><div><small>Válida até</small><p>[00/00/0000]</p></div></div>
+</section>

@@ -23,7 +23,7 @@
   background:linear-gradient(to bottom,var(--branco-10),var(--branco-0))}
 .plat .plat-grade{position:relative;flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:32px}
 .plat .plat-modulo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;
-  border:1.5px solid var(--borda-card)}
+  border:var(--linha) solid var(--borda-card)}
 .plat .plat-modulo > div{display:flex;flex-direction:column;gap:6px;width:100%}
 .plat .plat-modulo .t-card-corpo-sm{letter-spacing:-0.01em}
 .plat .plat-disco{position:absolute;left:calc(50% + .5px);top:50%;transform:translate(-50%,-50%);width:156px;height:156px;border-radius:45px}
@@ -40,8 +40,8 @@
   <div class="plat-aro" style="left:681px;top:16px;width:1223px;height:1159px;--r:112px" aria-hidden="true"></div>
   <div class="plat-aro" style="left:592px;top:-68px;width:1401px;height:1327px;--r:172px" aria-hidden="true"></div>
   <div class="vidro plat-canto" aria-hidden="true"></div>
-  <div class="pontos pontos--sobre-roxo" aria-hidden="true"></div>
-  <div class="pontos pontos--sobre-roxo pontos--baixo" aria-hidden="true"></div>
+  <svg class="pontos pontos--sobre-roxo" aria-hidden="true"><use href="#grade-pontos"/></svg>
+  <svg class="pontos pontos--sobre-roxo pontos--baixo" aria-hidden="true"><use href="#grade-pontos"/></svg>
 
   <h2 class="t-titulo plat-titulo">Uma plataforma.<br>Toda a jornada do cliente conectada.</h2>
   <div class="regua plat-regua"></div>

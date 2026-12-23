@@ -14,7 +14,7 @@
 .app-tag{left:64px;top:64px;z-index:2}
 .app-titulo{left:64px;top:114px;width:747px;z-index:2}
 .app-corpo{left:64px;top:306px;width:541px;font-weight:var(--w-livro);z-index:2}
-.app-grade{left:64px;top:431px;width:666px;padding:32px;border:2px solid var(--lilas-borda);border-radius:40px;z-index:2;
+.app-grade{left:64px;top:431px;width:666px;padding:32px;border:var(--linha) solid var(--lilas-borda);border-radius:40px;z-index:2;
   background:linear-gradient(-61.71deg,var(--branco) 0%,var(--branco-0) 43.2%,var(--branco-0) 75%,var(--branco) 100%);
   list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:58px;gap:20px}
 .app-grade li{display:flex;align-items:center;gap:16px}
@@ -41,7 +41,7 @@
 .app .num-slide{z-index:3}
 </style>
 <section class="slide slide--claro app">
-  <div class="pontos pontos--baixo pontos--200 app-pontos" aria-hidden="true"></div>
+  <svg class="pontos pontos--baixo pontos--200 app-pontos" aria-hidden="true"><use href="#grade-pontos"/></svg>
   <div class="app-anel app-anel--1" aria-hidden="true"></div>
   <div class="app-anel app-anel--2" aria-hidden="true"></div>
   <div class="app-anel app-anel--3" aria-hidden="true"></div>

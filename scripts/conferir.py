@@ -8,7 +8,7 @@ Uso:
   python3 -I scripts/conferir.py saida/<slug>/index.html [saida/<slug>/legenda.txt ...]
         acusa cor fora da paleta, roxo de marca como texto onde ele não passa 4,5:1,
         sobra de outra marca, "a Optimall", variável ou placeholder {{...}} sobrando e
-        imagem sem alt. No e-mail, também peso, CSS proibido, tabela sem role e link sem
+        imagem sem alt. No deck e no post, também campo entre colchetes por preencher. No e-mail, também peso, CSS proibido, tabela sem role e link sem
         target. No deck e no post, imagem fora de assets/ — e diz quantos slides ou cards há.
         Arquivo .txt (legenda): só as regras de texto.
         Comentários do HTML não contam.
@@ -149,7 +149,8 @@ def conferir_texto(texto, m):
     return pend
 
 
-def conferir(html, m):
+def conferir(html, m, modelo=False):
+    """modelo=True: arquivo de hub/modelos/, onde o texto entre colchetes é o próprio exemplo."""
     pend, mc = [], m["cores"]
     limpo = _sem_comentarios(html)
 
@@ -219,6 +220,10 @@ def conferir(html, m):
                       else "regra de envio pendente: nenhuma variável é permitida")
         pend.append(f"{motivo}: " + ", ".join("{{%s}}" % s for s in sobras))
     if peca_de_tela:
+        corpo = re.sub(r"<(style|script|title)\b.*?</\1>", " ", limpo, flags=re.S)
+        colchetes = sorted(set(re.findall(r"\[[^\[\]]+\]", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corpo)))))
+        if colchetes and not modelo:
+            pend.append("campo entre colchetes não preenchido: " + ", ".join(colchetes))
         tipo = secoes[0]
         resumo = f"{len(secoes)} {'slides' if tipo == 'slide' else 'cards'}"
     else:
@@ -237,7 +242,8 @@ def cmd_conferir(arquivos):
         if arq.endswith(".txt"):
             pend, resumo = conferir_texto(conteudo, m), "texto"
         else:
-            pend, resumo = conferir(conteudo, m)
+            modelo = os.path.dirname(os.path.abspath(arq)) == os.path.join(RAIZ, "hub", "modelos")
+            pend, resumo = conferir(conteudo, m, modelo)
         falhou |= bool(pend)
         print(f"{'✓' if not pend else '✗'} {arq} — {resumo}")
         for p in pend:

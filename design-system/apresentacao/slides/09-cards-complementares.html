@@ -10,7 +10,7 @@
 .cc-regua{left:760px;top:201px;z-index:2}
 .cc-cards{left:63px;top:252px;width:1793px;height:828px;display:flex;gap:40px;z-index:2}
 .cc-card{flex:1;display:flex;flex-direction:column;gap:32px;padding:38px 38px 0;
-  border:2px solid var(--lilas-borda);border-bottom:0;border-radius:var(--r-painel) var(--r-painel) 0 0;
+  border:var(--linha) solid var(--lilas-borda);border-bottom:0;border-radius:var(--r-painel) var(--r-painel) 0 0;
   background:linear-gradient(to bottom,var(--branco),var(--branco-0))}
 .cc-card .chip svg{width:66px;height:66px}
 .cc-texto{display:flex;flex-direction:column;gap:8px}
@@ -20,7 +20,7 @@
 .cc-media--cobre img{left:0;width:100%;height:100%;transform:none;object-fit:cover}
 </style>
 <section class="slide slide--claro-2">
-  <div class="pontos pontos--200" style="left:320px;top:0"></div>
+  <svg class="pontos pontos--200" style="left:320px;top:0" aria-hidden="true"><use href="#grade-pontos"/></svg>
   <div class="cc-aneis"><i style="inset:0"></i><i style="inset:8.87%"></i><i style="inset:17.74%"></i><i style="inset:26.6%"></i></div>
 
   <h2 class="t-titulo cc-titulo">Módulos complementares</h2>

@@ -28,7 +28,7 @@ lugar — avise quem cuida do padrão.
 | Material | Comando | Situação |
 |---|---|---|
 | **Newsletter / e-mail** | `/newsletter-optimall` | Completo — design system, blocos na paleta do Optimall, modelo e QA |
-| **Apresentação / deck** | `/apresentacao-optimall` | Completo — 14 tipos de slide, dos modelos do Figma. Exporta PDF |
+| **Apresentação / deck** | `/apresentacao-optimall` | Completo — 37 tipos de slide, do deck comercial à proposta com preço. Exporta PDF |
 | **Post / carrossel** | `/post-optimall` | Completo — 7 modelos 1080×1350, PNG e legenda prontos |
 | **Foto de marca** | `/foto-optimall` | Completo — direção fotográfica (Style Lock) e skill que escreve o prompt |
 | Outros materiais | — | Ainda não. A estrutura já está preparada para receber |
