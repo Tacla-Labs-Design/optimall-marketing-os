@@ -213,8 +213,18 @@ b,strong{font-weight:var(--w-semi)}
   html,body{background:#fff;padding:0;display:block}
   .deck{transform:none !important}
   .stage{width:auto !important;height:auto !important;margin:0}
-  .slide{margin:0;break-after:page;page-break-after:always}
+  .slide{margin:0;break-after:page;page-break-after:always;
+    contain:size}   /* bloco inteiro: sem isto o Chrome parte ao meio o círculo mais alto que a página */
   .slide:last-child{break-after:auto;page-break-after:auto}
+  /* O PDF do Chrome guarda degradê em texto, sombra desfocada e máscara de um jeito que o leitor
+     do Mac e do iPhone desenha errado: bloco escuro sobre o título, caixa cinza, ponto gigante.
+     No PDF, o título sai em cor sólida e a sombra e os pontos saem por filter, que vira imagem. */
+  .t-titulo{background:none;color:var(--titulo-1)}
+  .pontos{filter:drop-shadow(0 0 0 transparent)}
+  .chip--branco,.card--sombra{box-shadow:none !important;isolation:isolate}
+  :where(.chip--branco,.card--sombra){position:relative}
+  .chip--branco::before,.card--sombra::before{content:"";position:absolute;inset:0;z-index:-1;
+    border-radius:inherit;background:var(--branco);filter:drop-shadow(0 20px 30px var(--sombra))}
 }
 </style>
 </head>

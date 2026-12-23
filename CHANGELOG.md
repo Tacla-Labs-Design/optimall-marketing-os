@@ -10,6 +10,25 @@ entra sozinho na próxima peça.
 
 ---
 
+## 2026-12-23 — Deck: o PDF abre certo no Mac e no iPhone
+
+No leitor de PDF do Mac, os títulos com degradê saíam cobertos por um bloco escuro, as sombras
+viravam caixas cinza e os pontos do fundo ficavam gigantes. Em qualquer leitor, os círculos grandes
+perdiam a curva na metade de baixo.
+
+**Ação necessária:** deck exportado antes desta data precisa ser montado e exportado de novo pelo
+modelo atual. Confira primeiro os que já foram enviados a alguém.
+
+### Mudado
+
+- `templates/apresentacao/base.html` e `hub/modelos/apresentacao-16x9.html`: regras só do PDF
+  (`@media print`). Título sobre claro em cor sólida (`--titulo-1`), sombra e pontos por `filter`,
+  slide como bloco inteiro. Na tela nada muda.
+- `design-system/apresentacao/slides/07-app-integracoes.html`: a mesma troca de sombra nos logos das
+  integrações e no ícone da legenda.
+
+---
+
 ## 2026-10-27 — Logo pack e guia visual do Optimall no hub
 
 O time ganha um lugar só para baixar os arquivos da marca e ver as regras de uso, sem abrir o
