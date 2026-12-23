@@ -3,10 +3,12 @@
 
 Monta a pasta da marca e envia cada arquivo ao bucket R2 `tacla-labs-marcas`, na chave
 `optimall/<caminho>`, com o manifest.json por último. Formato do hub: repositório
-Tacla-Labs-Design/marcas, docs/formato.md.
+Tacla-Labs-Design/hub-marcas, docs/formato.md.
 
 O que vai:
   hub/BRAND.md, hub/guias/*.md, hub/modelos/*.html   escritos à mão, neste repositório
+  optimall/modelos/apresentacao/   o deck em partes (cabecalho, um arquivo por slide, fim), para
+                         ler só os slides do roteiro. Gerado de hub/modelos/apresentacao-16x9.html
   optimall/logos/        logos oficiais (SVG + PNG de 1024 px), gerados de brand/assets/header/
   optimall/assinatura/   "Uma solução Optimall" (SVG + PNG de 600 e 1200 px) — as chaves que o
                          Byfrost usa não mudam
@@ -63,8 +65,9 @@ ASSINATURA = {
 PECAS = {
     "email": ("E-mail marketing ou newsletter B2B para gestores de shopping",
               ["optimall/modelos/email.html"]),
-    "apresentacao": ("Apresentação 16:9 em PDF: deck comercial, reunião com shopping",
-                     ["optimall/modelos/apresentacao-16x9.html"]),
+    # Os modelos do deck são as partes geradas por dividir_deck().
+    "apresentacao": ("Apresentação 16:9 em PDF: deck comercial, proposta comercial com preço, "
+                     "reunião com shopping", []),
     "post": ("Post ou carrossel de Instagram e LinkedIn, 1080 × 1350",
              ["optimall/modelos/post-1080x1350.html"]),
     "foto": ("Prompt de foto de marca: hero, banner, campanha", []),
@@ -95,6 +98,23 @@ def png(svg, destino, largura):
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
 
 
+def dividir_deck(html):
+    """Separa o deck em cabecalho, um arquivo por slide e fim. Juntas, na ordem, as partes são o
+    arquivo original. Cada slide começa no comentário `<!-- NN-nome — …`."""
+    inicios = [m.start() for m in re.finditer(r"<!-- \d\d-[\w-]+ — ", html)]
+    fim = html.rindex("</section>") + len("</section>\n")
+    partes = {"cabecalho": html[:inicios[0]]}
+    for i, f in zip(inicios, inicios[1:] + [fim]):
+        nome = re.match(r"<!-- (\d\d-[\w-]+)", html[i:]).group(1)
+        if nome in partes or "<section" not in html[i:f]:
+            raise ValueError(f"slide repetido ou sem <section> no modelo do deck: {nome}")
+        partes[nome] = html[i:f]
+    partes["fim"] = html[fim:]
+    if "".join(partes.values()) != html:
+        raise ValueError("as partes do deck não somam o arquivo original")
+    return partes
+
+
 def montar(saida):
     def copiar(origem, chave):
         destino = saida / chave
@@ -106,6 +126,13 @@ def montar(saida):
     copiar(hub / "BRAND.md", f"{MARCA}/BRAND.md")
     for f in sorted((hub / "guias").glob("*.md")) + sorted((hub / "modelos").glob("*.html")):
         copiar(f, f"{MARCA}/{f.parent.name}/{f.name}")
+
+    deck = []
+    partes = dividir_deck((hub / "modelos/apresentacao-16x9.html").read_text())
+    (saida / f"{MARCA}/modelos/apresentacao").mkdir(parents=True)
+    for nome, parte in partes.items():
+        deck.append(f"{MARCA}/modelos/apresentacao/{nome}.html")
+        (saida / deck[-1]).write_text(parte)
 
     logos = {}
     for nome, (arquivo, uso) in LOGOS.items():
@@ -161,7 +188,12 @@ def montar(saida):
         guia = f"{MARCA}/guias/{peca}.md"
         if not (saida / guia).exists():
             erros.append(f"falta hub/guias/{peca}.md")
-        pecas[peca] = {"descricao": descricao, "guia": guia, "modelos": modelos}
+        elif peca == "apresentacao":
+            na_tabela = set(re.findall(r"^\| `(\d\d-[\w-]+)`", (saida / guia).read_text(), re.M))
+            for nome in sorted(na_tabela ^ (set(partes) - {"cabecalho", "fim"})):
+                erros.append(f"slide só no guia ou só no modelo: {nome}")
+        pecas[peca] = {"descricao": descricao, "guia": guia,
+                       "modelos": deck if peca == "apresentacao" else modelos}
 
     manifesto = {
         "marca": MARCA,

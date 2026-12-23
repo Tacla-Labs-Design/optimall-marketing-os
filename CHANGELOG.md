@@ -10,6 +10,19 @@ entra sozinho na próxima peça.
 
 ---
 
+## 2026-12-23 — Hub: o deck sai em partes, um arquivo por slide
+
+Quem monta pelo hub lê só os slides do roteiro, não mais o arquivo inteiro de 223 KB.
+
+- `scripts/publicar` gera `optimall/modelos/apresentacao/` (`cabecalho`, um arquivo por slide e `fim`) a
+  partir de `hub/modelos/apresentacao-16x9.html`, que segue sendo o único editado à mão e continua
+  publicado inteiro, para ver todos os slides no navegador. Para se as partes não somarem o original
+  ou se um slide estiver só no guia ou só no modelo.
+- `hub/guias/apresentacao.md`: os slides têm o nome do arquivo e o guia ensina a juntar as partes.
+- A descrição da apresentação no manifesto inclui proposta comercial com preço.
+
+---
+
 ## 2026-12-23 — Deck: 23 slides novos, de agenda a proposta com preço
 
 A biblioteca vai de 14 para 37 slides e passa a montar proposta comercial, para um shopping ou para um

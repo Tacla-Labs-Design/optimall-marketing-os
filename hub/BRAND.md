@@ -135,6 +135,6 @@ a 140 px de largura).
 | Peça | Guia | Modelo |
 |---|---|---|
 | E-mail | `optimall/guias/email.md` | `optimall/modelos/email.html` |
-| Apresentação 16:9 | `optimall/guias/apresentacao.md` | `optimall/modelos/apresentacao-16x9.html` |
+| Apresentação 16:9 | `optimall/guias/apresentacao.md` | `optimall/modelos/apresentacao/`, um arquivo por slide |
 | Post 1080 × 1350 | `optimall/guias/post.md` | `optimall/modelos/post-1080x1350.html` |
 | Foto (prompt) | `optimall/guias/foto.md` | — |
